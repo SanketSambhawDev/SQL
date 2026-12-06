@@ -1,0 +1,58 @@
+
+-- Create EMPLOYEE table
+
+CREATE TABLE EMPLOYEE (
+    EMP_ID INT PRIMARY KEY,
+    EMP_NAME VARCHAR(50),
+    DEPT_ID INT,
+    SALARY DECIMAL(10,2)
+);
+
+
+-- Insert sample data
+
+INSERT INTO EMPLOYEE
+(EMP_ID, EMP_NAME, DEPT_ID, SALARY)
+VALUES
+(1, 'Rahul', 10, 30000),
+(2, 'Priya', 20, 45000),
+(3, 'Aman', 10, 55000),
+(4, 'Neha', 30, 25000),
+(5, 'Karan', 40, 18000),
+(6, 'Ravi', 20, 40000),
+(7, 'Sneha', 30, 35000),
+(8, 'Arjun', 10, 22000),
+(9, 'Pooja', 40, 60000),
+(10, 'Vikram', 20, 28000);
+
+
+-- View all records
+
+SELECT * FROM EMPLOYEE;
+
+
+SELECT EMP_NAME, SALARY,
+       CASE
+           WHEN SALARY >= 40000 THEN 'Good'
+           WHEN SALARY >= 25000 THEN 'Average'
+           ELSE 'Needs Improvement'
+       END AS RESULT
+FROM EMPLOYEE;
+
+
+SELECT EMP_NAME,DEPT_ID,
+CASE
+WHEN DEPT_ID = 10 THEN 'Technical'
+WHEN DEPT_ID = 20 THEN 'HR'
+WHEN DEPT_ID = 30 THEN 'Operations'
+ELSE 'Other'
+END AS DEPT_TYPE
+FROM EMPLOYEE;
+
+SELECT EMP_NAME , SALARY,
+CASE
+WHEN Salary >= 50000 THEN SALARY * 0.15
+WHEN Salary >= 30000 THEN SALARY * 0.10
+ELSE salary * 0.05
+END AS BONUS
+FROM EMPLOYEE;
